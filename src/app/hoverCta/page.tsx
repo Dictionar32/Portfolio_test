@@ -1,4 +1,4 @@
-import HoverSection from "@/components/HOVER/hover-cta";
+import HoverSection from "@/components/hover/hover-cta";
 
 const Page = () => {
   return (

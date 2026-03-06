@@ -1,4 +1,4 @@
-import Wireframe from "@/components/LOGO/gambar";
+import Wireframe from "@/components/logo/gambar";
 
 export default function Page() {
   return <Wireframe view="Projects" />;
