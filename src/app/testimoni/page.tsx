@@ -1,8 +1,14 @@
-import TestimonialList from '@/components/comments/comment';
+import TestimonialList from '@/components/COMMENTS/comment';
 
 const Page = () => {
   return (
-    <main>
+    <main
+      style={{
+        minHeight: "100vh",
+        background: "#101010",
+        padding: "20px",
+      }}
+    >
       <TestimonialList />
     </main>
   );

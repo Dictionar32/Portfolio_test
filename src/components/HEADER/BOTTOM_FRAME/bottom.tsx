@@ -13,7 +13,7 @@ import {
   CardDescription,
   CardImageBg,
   CardImage,
-} from "./styled-frame";
+} from "./styled-bottom-frame";
 
 const AIToolsSection = () => {
   return (
@@ -95,7 +95,7 @@ const AIToolsSection = () => {
             </CardContent>
 
             <CardImage
-              $src="/images/dark%20mode.png"
+              $src="/images/split_right.jpg"
               width="174.27px"
               height="121.34px"
               left="125.86px"
@@ -123,7 +123,7 @@ const AIToolsSection = () => {
             />
 
             <CardImage
-              $src="/images/Wireframe%20-%206.png"
+              $src="/images/split_left.jpg"
               width="174.27px"
               height="121.34px"
               left="125.86px"

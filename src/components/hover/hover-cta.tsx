@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ProjectButton from '../CTA/cta';
-import TestimonialList from '../comments/comment';
+import TestimonialList, { testimonials } from '../COMMENTS/comment';
+import { SITE_CONFIG } from '@/site-config';
 import {
   Container,
   SidebarPanel,
@@ -44,11 +45,12 @@ import {
   RightBorderLineLeft,
   RightBorderLineRight,
   Label,
+  TestimonialsWrap,
   Section,
   Article,
   Nav,
   Dot,
-} from "./styled-hover";
+} from "@/components/HOVER/styled-hover";
 
 /* ===============================
    DATA
@@ -76,8 +78,6 @@ const LOGO_ROWS = [
   ],
 ];
 
-const DOTS = [true, false, false, false, false, false];
-
 /* ===============================
    COMPONENT
 ================================ */
@@ -94,16 +94,32 @@ const formatTime = (d: Date) => {
   return `${hh}:${mm} ${period}`;
 };
 
+const getScrollStep = (el: HTMLDivElement): number => {
+  const firstCard = el.firstElementChild as HTMLElement | null;
+  if (!firstCard) return el.clientWidth;
+
+  const styles = window.getComputedStyle(el);
+  const gap = parseFloat(styles.columnGap || styles.gap || "0");
+  return firstCard.offsetWidth + (Number.isNaN(gap) ? 0 : gap);
+};
+
 const Hero = ({ integrated = false, view = "Projects" }: HeroProps) => {
   const [clock, setClock] = useState(() => formatTime(new Date()));
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const id = setInterval(() => {
-      setClock(formatTime(new Date()));
-    }, 30_000);
-
+    const id = setInterval(() => setClock(formatTime(new Date())), 60_000);
     return () => clearInterval(id);
   }, []);
+
+  const scrollToTestimonial = (index: number) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const step = getScrollStep(el);
+    el.scrollTo({ left: step * index, behavior: 'smooth' });
+    setActiveTestimonial(index);
+  };
 
   return (
     <Container>
@@ -115,28 +131,25 @@ const Hero = ({ integrated = false, view = "Projects" }: HeroProps) => {
         <DividerLineRight />
       </Divider>
 
-      <Badge>
-        <BadgeDot />
-        <BadgeText>2 slot left this month</BadgeText>
-      </Badge>
+      {SITE_CONFIG.showAvailabilityBadge && (
+        <Badge>
+          <BadgeDot />
+          <BadgeText>{SITE_CONFIG.availabilityBadge}</BadgeText>
+        </Badge>
+      )}
       <TopTime>{clock}</TopTime>
 
       <NavBorderBottom />
       <SidebarPanel $fullWidth={integrated} />
 
       {/* ================= FRAME BORDERS ================= */}
-      <BottomDoubleLine $fullWidth={integrated}>
-        <BottomLine />
-        <BottomLine />
-      </BottomDoubleLine>
-
       <RightBorder $integrated={integrated}>
         <RightBorderLineLeft />
         {!integrated && <RightBorderLineRight />}
       </RightBorder>
 
       {/* ================= HERO CONTENT ================= */}
-      <HeroWrapper key={view}>
+      <HeroWrapper key={view} $view={view}>
         {view === "About" ? (
           <StoryBlock>
             <StoryParagraph>
@@ -208,7 +221,7 @@ const Hero = ({ integrated = false, view = "Projects" }: HeroProps) => {
                   {ri === 1 && (
                     <MorePill
                       as="a"
-                      href="/clients"
+                      href="/?view=Projects"
                       aria-label="View all clients"
                       style={{ textDecoration: 'none' }}
                     >
@@ -224,20 +237,35 @@ const Hero = ({ integrated = false, view = "Projects" }: HeroProps) => {
         )}
       </HeroWrapper>
 
+      <BottomDoubleLine $fullWidth={integrated}>
+        <BottomLine />
+        <BottomLine />
+      </BottomDoubleLine>
+
       {/* ================= WALL OF LOVE ================= */}
-      <Label>Wall of love from people <span aria-hidden>{"\u2764\uFE0F"}</span></Label>
+      <TestimonialsWrap>
+        <Label>Wall of love from people <span aria-hidden>{"\u2764\uFE0F"}</span></Label>
 
-      <Section>
-        <Article>
-          <TestimonialList />
-        </Article>
+        <Section>
+          <Article>
+            <TestimonialList
+              ref={scrollRef}
+              onScroll={setActiveTestimonial}
+            />
+          </Article>
 
-        <Nav aria-label="Testimonial navigation">
-          {DOTS.map((active, i) => (
-            <Dot key={i} $active={active} />
-          ))}
-        </Nav>
-      </Section>
+          <Nav aria-label="Testimonial navigation">
+            {testimonials.map((_, i) => (
+              <Dot
+                key={i}
+                $active={activeTestimonial === i}
+                onClick={() => scrollToTestimonial(i)}
+                style={{ cursor: 'pointer' }}
+              />
+            ))}
+          </Nav>
+        </Section>
+      </TestimonialsWrap>
     </Container>
   );
 };

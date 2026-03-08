@@ -1,11 +1,13 @@
 "use client";
+import { FONT } from '@/fonts';
 import styled from "styled-components";
 
 export const MobilePage = styled.section({
   position: "relative",
   width: "min(390px, 100%)",
-  minHeight: "1814px",
+  minHeight: "100dvh",
   margin: "0 auto",
+  paddingBottom: "24px",
   background: "transparent",
   borderLeft: "1px dashed rgba(62, 62, 62, 0.95)",
   borderRight: "1px dashed rgba(62, 62, 62, 0.95)",
@@ -28,7 +30,7 @@ export const Brand = styled.span({
   position: "absolute",
   left: "24px",
   top: "19px",
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontStyle: "normal",
   fontWeight: 700,
   fontSize: "18px",
@@ -50,7 +52,7 @@ export const Chip = styled.div({
   alignItems: "center",
   gap: "4px",
   padding: "6px 12px",
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontWeight: 400,
   fontSize: "12px",
   lineHeight: "165%",
@@ -125,7 +127,7 @@ export const HeroSection = styled.section({
 export const Headline = styled.h1({
   width: "342px",
   margin: 0,
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontWeight: 300,
   fontSize: "38px",
   lineHeight: "105%",
@@ -168,7 +170,7 @@ export const ProjectAvatar = styled.span({
 });
 
 export const ProjectText = styled.span<{ $active?: boolean }>(({ $active }) => ({
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontWeight: 400,
   fontSize: "14px",
   lineHeight: "170%",
@@ -213,7 +215,7 @@ export const Tag = styled.span({
   border: "1px dashed #5b5b5b",
   borderRadius: "100px",
   background: "radial-gradient(50% 50% at 50% 50%, #2b2b2b 0%, #343434 100%)",
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontWeight: 400,
   fontSize: "10px",
   lineHeight: "170%",
@@ -259,7 +261,7 @@ export const MorePill = styled.span({
   border: "1px dashed #5b5b5b",
   borderRadius: "1000px",
   background: "radial-gradient(50% 50% at 50% 50%, #2b2b2b 0%, #343434 100%)",
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontWeight: 400,
   fontSize: "10px",
   lineHeight: "170%",
@@ -285,7 +287,7 @@ export const WallTitle = styled.p({
   width: "100%",
   margin: 0,
   textAlign: "center",
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontWeight: 400,
   fontSize: "10px",
   lineHeight: "170%",
@@ -312,7 +314,7 @@ export const TestimonialCard = styled.article({
 
 export const Quote = styled.p({
   margin: 0,
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontWeight: 300,
   fontSize: "18px",
   lineHeight: "125%",
@@ -339,7 +341,7 @@ export const AuthorMeta = styled.span({
 });
 
 export const AuthorName = styled.span({
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontWeight: 300,
   fontSize: "16px",
   lineHeight: "145%",
@@ -347,7 +349,7 @@ export const AuthorName = styled.span({
 });
 
 export const AuthorRole = styled.span({
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontWeight: 300,
   fontSize: "12px",
   lineHeight: "145%",
@@ -396,7 +398,7 @@ export const PreviewImageDark = styled.span({
   display: "block",
   width: "100%",
   height: "100%",
-  backgroundImage: "url('/images/dark mode.png')",
+  backgroundImage: "url('/images/split_right.jpg')",
   backgroundPosition: "center",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
@@ -406,7 +408,7 @@ export const PreviewImageWireframe = styled.span({
   display: "block",
   width: "100%",
   height: "100%",
-  backgroundImage: "url('/images/Wireframe - 6.png')",
+  backgroundImage: "url('/images/split_left.jpg')",
   backgroundPosition: "center",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",

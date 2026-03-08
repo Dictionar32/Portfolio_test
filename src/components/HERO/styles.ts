@@ -1,4 +1,5 @@
 "use client";
+import { FONT } from '@/fonts';
 import styled, { createGlobalStyle } from "styled-components";
 
 /* =========================================================
@@ -46,7 +47,7 @@ export const GlobalStyle = createGlobalStyle({
    PAGE WRAPPER
 ========================================================= */
 export const PageWrapper = styled.div({
-  fontFamily: "'Poppins', sans-serif",
+  fontFamily: FONT.poppins,
   background: "#0e1020",
   minHeight:  "100svh",
   position:   "relative",
@@ -223,7 +224,7 @@ export const NavCTA = styled.button({
   cursor:       "pointer",
   color:        "rgba(255,255,255,0.75)",
   fontSize:     "13px",
-  fontFamily:   "'Poppins', sans-serif",
+  fontFamily:   FONT.poppins,
   transition:   "background 0.15s",
   "&:hover":    { background: "rgba(255,255,255,0.12)" },
 });
@@ -403,7 +404,7 @@ export const CTAButton = styled.button({
   background:   "linear-gradient(135deg, #e63c2f, #c22216)",
   border:       "none",
   cursor:       "pointer",
-  fontFamily:   "'Poppins', sans-serif",
+  fontFamily:   FONT.poppins,
   fontWeight:   700,
   fontSize:     "clamp(14px, 1.5vw, 17px)",
   color:        "#fff",
@@ -421,7 +422,7 @@ export const CTAButton = styled.button({
 ========================================================= */
 export const WireframeCard = styled.div({
   position:      "absolute",
-  bottom:        "-50px",
+  bottom:        "-30px",
   left:          "50%",
   transform:     "translateX(-50%)",
   width:         "min(900px, 88vw)",
@@ -432,6 +433,19 @@ export const WireframeCard = styled.div({
   pointerEvents: "none",
   zIndex:        3,
   boxShadow:     "0 -1px 0 rgba(255,200,100,0.1), inset 0 1px 0 rgba(255,200,100,0.06)",
+  "&::after": {
+    content: '"↓"',
+    position: "absolute",
+    bottom: "60px",
+    left: "50%",
+    transform: "translateX(-50%)",
+    color: "rgba(255,200,100,0.4)",
+    fontSize: "18px",
+    animationName: "fadeUp",
+    animationDuration: "1.5s",
+    animationTimingFunction: "ease-in-out",
+    animationIterationCount: "infinite",
+  },
 });
 
 export type WireframeCornerProps = {

@@ -1,12 +1,11 @@
 "use client";
 
 import { useState, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import HeroPage from "@/components/HERO/hero";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Header } from "@/components/HEADER/NAVBAR/navbar";
 import MobileNavbar from "@/components/HEADER/MOBILE/mobile-navbar";
-import Hero from "@/components/hover/hover-cta";
-import Wireframe from "@/components/logo/gambar";
+import Hero from "@/components/HOVER/hover-cta";
+import Wireframe from "@/components/LOGO/gambar";
 import { BgBlurProvider } from "@/components/bg-blur-provider";
 import {
   NavbarPage,
@@ -17,16 +16,30 @@ import {
   MobileShell,
 } from "../components/HEADER/NAVBAR/styled-navbar";
 
+const DESKTOP_VIEWS = ["Projects", "About", "Pricing", "Templates", "FAQ"] as const;
+type DesktopView = (typeof DESKTOP_VIEWS)[number];
+const isDesktopView = (value: string | null): value is DesktopView =>
+  !!value && DESKTOP_VIEWS.includes(value as DesktopView);
+
 /* =========================================================
    PORTFOLIO SECTION (existing two-column layout)
 ========================================================= */
 function PortfolioContent() {
-  const [activeMenu, setActiveMenu] = useState("Projects");
   const [hoverMenu, setHoverMenu] = useState<string | null>(null);
   const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
   const forcedView = searchParams.get("view");
+  const activeMenu: DesktopView = isDesktopView(forcedView) ? forcedView : "Projects";
 
-  const currentView = forcedView ?? hoverMenu ?? activeMenu;
+  const handleMenuSelect = (menu: string) => {
+    const nextParams = new URLSearchParams(searchParams.toString());
+    nextParams.set("view", menu);
+    router.replace(`${pathname}?${nextParams.toString()}`, { scroll: false });
+    setHoverMenu(null);
+  };
+
+  const currentView: DesktopView = (hoverMenu && isDesktopView(hoverMenu) ? hoverMenu : activeMenu);
 
   return (
     <BgBlurProvider>
@@ -39,7 +52,7 @@ function PortfolioContent() {
         <MainCol>
           <Header
             activeMenu={activeMenu}
-            onMenuSelect={setActiveMenu}
+            onMenuSelect={handleMenuSelect}
             onMenuHover={setHoverMenu}
           />
           <MainContent>
@@ -62,6 +75,7 @@ function PortfolioContent() {
 export default function Home() {
   return (
     <>
+      {/* ── Section 1: Hero (full viewport) ── */}
 
       {/* ── Section 2: Portfolio content ── */}
       <Suspense fallback={null}>

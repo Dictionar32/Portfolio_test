@@ -36,9 +36,9 @@ export const ProjectButton = ({ fullWidth = false }: ProjectButtonProps) => {
       <Button
         $status={!active}
         $fullWidth={fullWidth}
+        type="button"
         onClick={handleClick}
-        role="link"
-        aria-label="Start a project — opens email client"
+        aria-label="Start a project - opens email client"
       >
         <AvatarWrapper>
           <AvatarCircle />

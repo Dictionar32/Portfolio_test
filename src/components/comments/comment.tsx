@@ -13,7 +13,16 @@ import {
   AuthorRole,
   ScrollContainer,
   CardSnap,
-} from './styled-comment';
+} from '@/components/COMMENTS/styled-comment';
+
+const getScrollStep = (el: HTMLDivElement): number => {
+  const firstCard = el.firstElementChild as HTMLElement | null;
+  if (!firstCard) return el.clientWidth;
+
+  const styles = window.getComputedStyle(el);
+  const gap = parseFloat(styles.columnGap || styles.gap || "0");
+  return firstCard.offsetWidth + (Number.isNaN(gap) ? 0 : gap);
+};
 
 interface TestimonialProps {
   quote: string;
@@ -118,8 +127,8 @@ const TestimonialList = forwardRef<HTMLDivElement, TestimonialListProps>(
   ({ onScroll }, ref) => {
     const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
       const el = e.currentTarget;
-      const cardWidth = el.scrollWidth / testimonials.length;
-      const index = Math.round(el.scrollLeft / cardWidth);
+      const step = getScrollStep(el);
+      const index = Math.round(el.scrollLeft / step);
       onScroll?.(index);
     };
 

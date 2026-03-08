@@ -13,7 +13,7 @@ export const Section = styled.div<ButtonSizeProps>(({ $fullWidth }) => ({
   height: $fullWidth ? '44px' : '40px',
 }));
 
-export const Button = styled.div<{ $status?: boolean; $fullWidth?: boolean }>(
+export const Button = styled.button<{ $status?: boolean; $fullWidth?: boolean }>(
   ({ $status, $fullWidth }) => ({
   display: 'flex',
   flexDirection: 'row',
@@ -27,9 +27,10 @@ export const Button = styled.div<{ $status?: boolean; $fullWidth?: boolean }>(
   left: '0px',
   top: '0px',
   background: $status
-    ? `linear-gradient(113.77deg, rgba(117,117,117,0.2) 11.21%, rgba(255,255,255,0.2) 36.1%, rgba(117,117,117,0.2) 63.51%), url('/bg-blur.png'), linear-gradient(0deg, rgba(255,255,255,0.9), rgba(255,255,255,0.9)), linear-gradient(90deg, rgba(240,240,240,0.2) 0%, rgba(255,255,255,0.2) 100%)`
-    : `linear-gradient(113.77deg, rgba(117,117,117,0.2) 11.21%, rgba(255,255,255,0.2) 36.1%, rgba(117,117,117,0.2) 63.51%), url('/bg-blur.png'), linear-gradient(0deg, rgba(0,171,238,0.9), rgba(0,171,238,0.9)), linear-gradient(90deg, rgba(240,240,240,0.2) 0%, rgba(255,255,255,0.2) 100%)`,
+    ? `linear-gradient(113.77deg, rgba(117,117,117,0.2) 11.21%, rgba(255,255,255,0.2) 36.1%, rgba(117,117,117,0.2) 63.51%), url('/bg-blur.webp'), linear-gradient(0deg, rgba(255,255,255,0.9), rgba(255,255,255,0.9)), linear-gradient(90deg, rgba(240,240,240,0.2) 0%, rgba(255,255,255,0.2) 100%)`
+    : `linear-gradient(113.77deg, rgba(117,117,117,0.2) 11.21%, rgba(255,255,255,0.2) 36.1%, rgba(117,117,117,0.2) 63.51%), url('/bg-blur.webp'), linear-gradient(0deg, rgba(0,171,238,0.9), rgba(0,171,238,0.9)), linear-gradient(90deg, rgba(240,240,240,0.2) 0%, rgba(255,255,255,0.2) 100%)`,
   backgroundBlendMode: 'normal, color-burn, normal, normal',
+  border: 'none',
   borderBottom: '1px dashed #c9c9c9',
   boxShadow: '0px 7px 14px rgba(0,0,0,0.55)',
   borderRadius: '100px',

@@ -30,6 +30,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "src/components/HEADER/BOTTOM_FRAME/styled-frame.tsx"  ],
+, "src/components/HEADER/BOTTOM_FRAME/styled-bottom-frame.tsx"  ],
   "exclude": ["node_modules"]
 }

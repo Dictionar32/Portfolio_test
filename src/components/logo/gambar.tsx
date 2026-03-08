@@ -1,3 +1,6 @@
+"use client";
+
+import { ReactNode, useEffect, useRef, useState } from "react";
 import SidebarNav from "../HEADER/SIDEBAR/SidebarNav";
 import YuroAITools from "../HEADER/WIREFRAME/wirefrema";
 import AIToolsSection from "@/components/HEADER/BOTTOM_FRAME/bottom";
@@ -8,7 +11,7 @@ import {
   WireframeVerticalCard,
   WireframeContainer,
   YuroAIToolsWrapper,
-} from "@/components/HEADER/BOTTOM_FRAME/styled-frame";
+} from "@/components/HEADER/BOTTOM_FRAME/styled-bottom-frame";
 import HeroPage from "../HERO/hero";
 import ACEBDesktop from "../ACEB/aceb";
 import styled, { keyframes } from "styled-components";
@@ -26,6 +29,62 @@ const ViewShell = styled.div`
   gap: 20px;
   animation: ${fadeUp} 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 `;
+
+const ScaledPreview = ({
+  baseWidth,
+  baseHeight,
+  children,
+}: {
+  baseWidth: number;
+  baseHeight: number;
+  children: ReactNode;
+}) => {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    const updateScale = () => {
+      const nextScale = Math.min(1, frame.clientWidth / baseWidth);
+      setScale(nextScale);
+    };
+
+    updateScale();
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(frame);
+
+    return () => observer.disconnect();
+  }, [baseWidth]);
+
+  return (
+    <div ref={frameRef} style={{ width: "100%" }}>
+      <div
+        style={{
+          position: "relative",
+          width: "100%",
+          height: `${Math.round(baseHeight * scale)}px`,
+          overflow: "hidden",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: `${baseWidth}px`,
+            height: `${baseHeight}px`,
+            transform: `scale(${scale})`,
+            transformOrigin: "top left",
+          }}
+        >
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 // ─── About view ───────────────────────────────────────────────────────────────
 const AboutGrid = styled.div`
@@ -121,6 +180,14 @@ const PricingGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
 `;
 const PricingCard = styled.div<{ $featured?: boolean }>`
   background: ${p => p.$featured ? "rgba(255,255,255,0.05)" : "#111111"};
@@ -213,7 +280,9 @@ const TemplatesView = () => (
       <WireframeContainer style={{ minHeight: "auto", padding: 0, border: "none", background: "transparent" }}>
         <BottomFrame style={{ padding: 0, background: "transparent" }}>
           <WireframeVerticalCard>
-            <HeroPage />
+            <ScaledPreview baseWidth={1040} baseHeight={694}>
+              <HeroPage />
+            </ScaledPreview>
           </WireframeVerticalCard>
         </BottomFrame>
       </WireframeContainer>
@@ -222,7 +291,9 @@ const TemplatesView = () => (
       <WireframeContainer style={{ minHeight: "auto", padding: 0, border: "none", background: "transparent" }}>
         <BottomFrame style={{ padding: 0, background: "transparent" }}>
           <WireframeVerticalCard>
-            <ACEBDesktop />
+            <ScaledPreview baseWidth={980} baseHeight={993}>
+              <ACEBDesktop />
+            </ScaledPreview>
           </WireframeVerticalCard>
         </BottomFrame>
       </WireframeContainer>

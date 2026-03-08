@@ -1,4 +1,5 @@
 "use client";
+import { FONT } from '@/fonts';
 import styled, { keyframes } from "styled-components";
 
 /* =========================================================
@@ -77,7 +78,7 @@ export const LogoIcon = styled.div({
 });
 
 export const LogoWordmark = styled.span({
-  fontFamily:    "'Poppins', sans-serif",
+  fontFamily:    FONT.poppins,
   fontWeight:    700,
   fontSize:      "clamp(14px, 1.5vw, 16px)",
   lineHeight:    1,
@@ -97,7 +98,7 @@ export const NavLinks = styled.nav({
 type NavLinkVariant = "default" | "bold" | "active";
 export const NavLink = styled.a<{ variant?: NavLinkVariant }>(
   {
-    fontFamily:     "'Poppins', sans-serif",
+    fontFamily:     FONT.poppins,
     fontSize:       "clamp(12px, 1.2vw, 13px)",
     lineHeight:     1.5,
     color:          "#FAFAFA",
@@ -301,7 +302,7 @@ export const BadgeNewPill = styled.span({
   padding:        "2px 10px",
   background:     "linear-gradient(100.48deg, #FF6E6E -0.69%, #252396 111.07%)",
   borderRadius:   "999px",
-  fontFamily:     "'Poppins', sans-serif",
+  fontFamily:     FONT.poppins,
   fontWeight:     600,
   fontSize:       "10px",
   letterSpacing:  "0.04em",
@@ -311,7 +312,7 @@ export const BadgeNewPill = styled.span({
 });
 
 export const BadgeLabel = styled.span({
-  fontFamily: "'Poppins', sans-serif",
+  fontFamily: FONT.poppins,
   fontWeight: 400,
   fontSize:   "12px",
   color:      "rgba(255,255,255,0.75)",
@@ -327,7 +328,7 @@ export const HeroTexts = styled.div({
 });
 
 export const HeroHeadline = styled.h1({
-  fontFamily:  "'Poppins', sans-serif",
+  fontFamily:  FONT.poppins,
   fontWeight:  700,
   fontSize:    "clamp(28px, 5vw, 52px)",
   lineHeight:  1.15,
@@ -347,7 +348,7 @@ export const HeroAccent = styled.span({
 });
 
 export const HeroSubtitle = styled.p({
-  fontFamily: "'Poppins', sans-serif",
+  fontFamily: FONT.poppins,
   fontWeight: 400,
   fontSize:   "clamp(13px, 1.5vw, 15px)",
   lineHeight: 1.65,
@@ -375,7 +376,7 @@ export const CTAButton = styled.button({
   borderRadius:   "999px",
   border:         "none",
   cursor:         "pointer",
-  fontFamily:     "'Poppins', sans-serif",
+  fontFamily:     FONT.poppins,
   fontWeight:     600,
   fontSize:       "14px",
   letterSpacing:  "0.01em",
@@ -396,7 +397,7 @@ export const CTAButtonSecondary = styled.button({
   borderRadius:   "999px",
   border:         "1px solid rgba(255,255,255,0.15)",
   cursor:         "pointer",
-  fontFamily:     "'Poppins', sans-serif",
+  fontFamily:     FONT.poppins,
   fontWeight:     500,
   fontSize:       "14px",
   letterSpacing:  "0.01em",

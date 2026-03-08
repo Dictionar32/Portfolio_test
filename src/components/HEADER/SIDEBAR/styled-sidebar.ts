@@ -1,7 +1,8 @@
+import { FONT } from "@/fonts"
 import styled, { keyframes } from "styled-components"
 
-const poppins = "'Poppins', sans-serif"
-const manrope = "'Manrope', sans-serif"
+
+
 
 const fadeSlideIn = keyframes`
   from { opacity: 0; transform: translateX(-8px); }
@@ -40,7 +41,7 @@ export const SidebarBottom = styled.div({
   display: "flex", flexDirection: "column", gap: "2px", paddingTop: "10px", borderTop: "1px solid rgba(255,255,255,0.05)",
 })
 export const SidebarLogo = styled.div({ display: "flex", alignItems: "center", justifyContent: "center", paddingBottom: "4px" })
-export const SidebarLogoText = styled.span({ fontFamily: poppins, fontWeight: 700, fontSize: "13px", letterSpacing: "0.01em", color: "#F0F0F0" })
+export const SidebarLogoText = styled.span({ fontFamily: FONT.poppins, fontWeight: 700, fontSize: "13px", letterSpacing: "0.01em", color: "#F0F0F0" })
 export const SectionGroup = styled.div({ display: "flex", flexDirection: "column", gap: "4px", width: "100%" })
 
 interface MenuItemProps { $active?: boolean; $height?: string; $justify?: "center" | "flex-start" }
@@ -64,16 +65,16 @@ export const CreditsPillRow = styled.div({ display: "flex", alignItems: "center"
 export const TopUpButton = styled.button({
   display: "flex", justifyContent: "center", alignItems: "center", padding: "5px 9px",
   background: "linear-gradient(180deg, #AE86F7 0%, #573C8A 100%)", borderRadius: "40px", border: "none", cursor: "pointer",
-  fontFamily: manrope, fontWeight: 700, fontSize: "7px", letterSpacing: "0.03em", color: "#EFEFEF",
+  fontFamily: FONT.manrope, fontWeight: 700, fontSize: "7px", letterSpacing: "0.03em", color: "#EFEFEF",
   transition: "opacity 0.15s ease", "&:hover": { opacity: 0.85 },
 })
 export const RenewPill = styled.div({
   display: "flex", justifyContent: "center", alignItems: "center", padding: "5px 8px",
   background: "#0d0d0d", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "40px",
-  fontFamily: manrope, fontSize: "7px", color: "#888888",
+  fontFamily: FONT.manrope, fontSize: "7px", color: "#888888",
 })
 export const SectionLabel = styled.span({
-  fontFamily: poppins, fontWeight: 500, fontSize: "9.5px", letterSpacing: "0.06em",
+  fontFamily: FONT.poppins, fontWeight: 500, fontSize: "9.5px", letterSpacing: "0.06em",
   textTransform: "uppercase", color: "#484848", paddingLeft: "10px",
 })
 export const MenuIcon = styled.img<{ $size?: string }>(({ $size = "14px" }) => ({ width: $size, height: $size, opacity: 0.7, flexShrink: 0 }))
@@ -82,7 +83,7 @@ export const ChevronIcon = styled.img<{ $rotate?: boolean }>(({ $rotate }) => ({
   transform: $rotate ? "rotate(0deg)" : "rotate(180deg)",
 }))
 export const MenuLabel = styled.span<{ $large?: boolean }>(({ $large }) => ({
-  fontFamily: poppins, fontSize: $large ? "10px" : "9.5px", fontWeight: 400, letterSpacing: "0.01em", color: "#C8C8C8", flex: 1, textAlign: "left",
+  fontFamily: FONT.poppins, fontSize: $large ? "10px" : "9.5px", fontWeight: 400, letterSpacing: "0.01em", color: "#C8C8C8", flex: 1, textAlign: "left",
 }))
 export const SubMenuGroup = styled.div({ display: "flex", flexDirection: "column", gap: "1px", width: "100%", position: "relative" })
 export const ConnectorLine = styled.div({

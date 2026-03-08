@@ -108,9 +108,14 @@ export default function HeroPage() {
           </Logo>
 
           <NavLinks>
-            {["Features", "Pricing", "About", "Blog"].map((label, i) => (
-              <NavLink key={label} href="#" $active={i === 0}>
-                {label}
+            {[
+              { label: "Features", href: "/?view=Projects" },
+              { label: "Pricing", href: "/?view=Pricing" },
+              { label: "About", href: "/?view=About" },
+              { label: "Blog", href: "/?view=Templates" },
+            ].map((item, i) => (
+              <NavLink key={item.label} href={item.href} $active={i === 0}>
+                {item.label}
               </NavLink>
             ))}
           </NavLinks>

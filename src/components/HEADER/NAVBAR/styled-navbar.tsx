@@ -24,15 +24,21 @@ const shimmer = keyframes`
 
 export const NavbarPage = styled.main({
   minHeight: "100vh",
+  height: "100vh",
   background: "transparent",
   padding: 0,
   boxSizing: "border-box",
-  overflowX: "hidden",
+  overflow: "visible",
   animation: `${fadeIn.getName()} 0.4s ease both`,
+  "@media (max-width: 1200px)": {
+    height: "auto",
+    overflow: "visible",
+  },
 });
 
 export const NavbarShell = styled.div({
   width: "min(1440px, 100%)",
+  height: "100vh",
   margin: "0 auto",
   display: "flex",
   alignItems: "stretch",
@@ -65,6 +71,9 @@ export const HeroCol = styled.div({
   width: "398px",
   flex: "0 0 398px",
   display: "flex",
+  position: "relative",
+  overflowX: "hidden",
+  overflowY: "visible",
   background: "transparent",
   animation: `${fadeSlideLeft.getName()} 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both`,
   "@media (max-width: 1450px)": { width: "398px", flex: "0 0 398px" },
@@ -74,6 +83,10 @@ export const MainCol = styled.div({
   minWidth: 0,
   width: "1042px",
   flex: "0 0 1042px",
+  height: "100vh",
+  overflowY: "auto",
+  overflowX: "hidden",
+  background: "transparent",
   animation: `${fadeSlideRight.getName()} 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both`,
   "@media (max-width: 1450px)": { width: "auto", flex: "1 1 auto" },
 });
@@ -88,7 +101,8 @@ export const MobileShell = styled.div({
 export const NavbarBackground = styled.div({
   width: "100%",
   minHeight: "70px",
-  background: "transparent",
+  background:
+    "linear-gradient(180deg, rgba(10, 12, 18, 0.84) 0%, rgba(10, 12, 18, 0.5) 100%)",
   display: "flex",
   alignItems: "center",
   padding: "0 clamp(20px, 3vw, 44px)",
@@ -171,7 +185,7 @@ export const MenuItemHint = styled.div<{ $visible?: boolean }>(({ $visible }) =>
   padding: "5px 9px",
   borderRadius: "6px",
   border: "1px dashed rgba(255,255,255,0.12)",
-  background: "rgba(18,18,18,0.92)",
+  background: "rgba(14, 18, 28, 0.92)",
   backdropFilter: "blur(8px)",
   color: "#aaaaaa",
   fontFamily: "var(--font-switzer), 'Switzer', sans-serif",

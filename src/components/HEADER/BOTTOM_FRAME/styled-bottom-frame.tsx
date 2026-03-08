@@ -1,4 +1,5 @@
 "use client";
+import { FONT } from '@/fonts';
 import styled, { keyframes } from "styled-components";
 
 const fadeUp = keyframes` from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } `
@@ -24,7 +25,7 @@ export const BottomFrame = styled.div({
   padding: "clamp(12px, 2vw, 20px)", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "20px",
 })
 export const ShowcasePanel = styled.div<{ $height?: string; $position?: string; $src?: string }>(
-  ({ $height = "320px", $position = "center top", $src = "/images/dark mode.png" }) => ({
+  ({ $height = "320px", $position = "center top", $src = "/images/split_right.jpg" }) => ({
     width: "100%", height: $height, borderRadius: "5px", border: "1px solid rgba(255,255,255,0.06)",
     background: `url('${$src}') ${$position}/cover no-repeat, #0a0d12`, overflow: "hidden",
   })
@@ -72,12 +73,12 @@ export const CardContent = styled.div<{ width?: string; height?: string }>(({ wi
   width: width || "133px", height: height || "77px", zIndex: 0,
 }))
 export const CardTitle = styled.h3<{ width?: string }>(({ width }) => ({
-  width: width || "133px", fontFamily: "'Poppins', sans-serif", fontWeight: 600,
+  width: width || "133px", fontFamily: FONT.poppins, fontWeight: 600,
   fontSize: "11px", letterSpacing: "-0.005em", lineHeight: "15px", color: "#F0F0F0", margin: 0,
 }))
 export const CardDescription = styled.p<{ width?: string; height?: string }>(({ width, height }) => ({
   width: width || "133px", height: height || "53px",
-  fontFamily: "'Poppins', sans-serif", fontWeight: 400, fontSize: "8.5px", lineHeight: "150%", color: "#888888", margin: 0, flexGrow: 1,
+  fontFamily: FONT.poppins, fontWeight: 400, fontSize: "8.5px", lineHeight: "150%", color: "#888888", margin: 0, flexGrow: 1,
 }))
 export const CardImage = styled.div<{ $src?: string; width: string; height: string; left?: string; top?: string }>(
   ({ $src, width, height, left = "0px", top = "0px" }) => ({
@@ -95,7 +96,7 @@ export const ToolsSection = styled.section({
   animation: `${fadeUp.getName()} 0.5s ease 0.25s both`,
 })
 export const ToolsHeader = styled.div({ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", height: "21.3px" })
-export const SectionTitle = styled.h2({ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: "15px", letterSpacing: "-0.01em", lineHeight: "15px", color: "#F0F0F0", margin: 0 })
+export const SectionTitle = styled.h2({ fontFamily: FONT.poppins, fontWeight: 700, fontSize: "15px", letterSpacing: "-0.01em", lineHeight: "15px", color: "#F0F0F0", margin: 0 })
 export const ToolsGrid = styled.div({ display: "flex", flexDirection: "column", gap: "12.91px" })
 export const ToolsRow = styled.div({
   display: "grid", gridTemplateColumns: "minmax(0, 1.35fr) minmax(0, 1fr)", gap: "12.91px", overflow: "visible",

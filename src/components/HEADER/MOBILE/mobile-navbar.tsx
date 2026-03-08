@@ -1,4 +1,5 @@
 "use client";
+import { FONT } from '@/fonts';
 import { useState } from "react";
 import {
   MobilePage,
@@ -69,7 +70,7 @@ const DrawerItem = styled.button<{ $active?: boolean }>(({ $active }) => ({
   background: "none",
   border: "none",
   textAlign: "left",
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontWeight: $active ? 600 : 400,
   fontSize: "15px",
   lineHeight: "140%",
@@ -95,7 +96,7 @@ const AboutSection = styled.section({
 });
 const AboutParagraph = styled.p({
   margin: 0,
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontWeight: 300,
   fontSize: "22px",
   lineHeight: "130%",
@@ -108,7 +109,7 @@ const AboutCTA = styled.button({
   borderRadius: "100px",
   border: "1px dashed #5b5b5b",
   background: "radial-gradient(50% 50% at 50% 50%, #2b2b2b 0%, #343434 100%)",
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontSize: "13px",
   color: "#b8b8b8",
   cursor: "pointer",
@@ -131,13 +132,13 @@ const PricingCard = styled.div({
   gap: "8px",
 });
 const PricingName = styled.span({
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontSize: "11px",
   color: "#666",
   fontWeight: 400,
 });
 const PricingPrice = styled.span({
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontSize: "32px",
   fontWeight: 700,
   color: "#f0f0f0",
@@ -145,7 +146,7 @@ const PricingPrice = styled.span({
   lineHeight: 1,
 });
 const PricingDesc = styled.span({
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontSize: "12px",
   color: "#555",
   lineHeight: 1.5,
@@ -166,13 +167,13 @@ const FaqItem = styled.div({
   gap: "8px",
 });
 const FaqQ = styled.span({
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontSize: "15px",
   fontWeight: 500,
   color: "#d0d0d0",
 });
 const FaqA = styled.span({
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
   fontSize: "13px",
   color: "#555",
   lineHeight: 1.6,

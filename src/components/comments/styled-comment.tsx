@@ -10,7 +10,8 @@ export const CardWrapper = styled.div({
   alignItems: "center",
   padding: "18px",
   gap: "10px",
-  width: "340px",
+  width: "100%",
+  maxWidth: "340px",
   height: "200px",
   background: "radial-gradient(60% 60% at 50% 40%, #2a2a2a 0%, #1e1e1e 100%)",
   border: "1px dashed rgba(255,255,255,0.08)",
@@ -28,12 +29,13 @@ export const CardInner = styled.div({
   alignItems: "flex-start",
   padding: "0px",
   gap: "18px",
-  width: "308px",
+  width: "100%",
+  maxWidth: "308px",
   height: "168px",
-  flex: "none",
+  flex: "1 1 auto",
   order: 0,
   alignSelf: "stretch",
-  flexGrow: 1,
+  minWidth: 0,
 });
 
 export const CardContent = styled.div({
@@ -42,15 +44,15 @@ export const CardContent = styled.div({
   alignItems: "flex-start",
   padding: "0px",
   gap: "14px",
-  width: "308px",
-  flex: "none",
+  width: "100%",
   order: 0,
   alignSelf: "stretch",
   flexGrow: 1,
+  minWidth: 0,
 });
 
 export const CardQuote = styled.p<{ $size?: number }>(({ $size }) => ({
-  width: "308px",
+  width: "100%",
   fontFamily: FONT.switzer,
   fontVariationSettings: '"wght" 300',
   fontStyle: "normal",
@@ -72,9 +74,9 @@ export const CardAuthor = styled.div({
   alignItems: "center",
   padding: "0px",
   gap: "10px",
-  width: "308px",
+  width: "100%",
   height: "46px",
-  flex: "none",
+  minWidth: 0,
   order: 1,
   alignSelf: "stretch",
   flexGrow: 0,
@@ -98,15 +100,16 @@ export const AuthorInfo = styled.div({
   flexDirection: "column",
   alignItems: "flex-start",
   padding: "0px",
-  width: "260px",
+  width: "100%",
+  maxWidth: "260px",
   height: "46px",
-  flex: "none",
   order: 1,
-  flexGrow: 1,
+  flex: "1 1 auto",
+  minWidth: 0,
 });
 
 export const AuthorName = styled.span({
-  width: "260px",
+  width: "100%",
   height: "26px",
   fontFamily: FONT.switzer,
   fontVariationSettings: '"wght" 440',
@@ -123,7 +126,7 @@ export const AuthorName = styled.span({
 });
 
 export const AuthorRole = styled.span({
-  width: "260px",
+  width: "100%",
   height: "20px",
   fontFamily: FONT.switzer,
   fontVariationSettings: '"wght" 360',
@@ -143,8 +146,9 @@ export const ScrollContainer = styled.div({
   display: "flex",
   flexDirection: "row",
   gap: "16px",
+  width: "100%",
   overflowX: "auto",
-  padding: "16px",
+  padding: "0",
   scrollSnapType: "x mandatory",
   WebkitOverflowScrolling: "touch",
   "&::-webkit-scrollbar": {
@@ -154,6 +158,8 @@ export const ScrollContainer = styled.div({
 });
 
 export const CardSnap = styled.div({
+  width: "100%",
+  maxWidth: "340px",
   scrollSnapAlign: "start",
   flexShrink: 0,
 });

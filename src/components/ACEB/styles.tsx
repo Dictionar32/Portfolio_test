@@ -181,7 +181,7 @@ export const TextureTile = styled.div<{
   right: ${p => p.$right};
   top: ${p => p.$top};
   bottom: ${p => p.$bottom};
-  background-image: url('/assets/mobile-v2/icon-vector-diagonal.png');
+  background-image: url('/mobile-v2/icon-vector-diagonal.png');
   background-size: cover;
   background-repeat: no-repeat;
   ${p => p.$mirror ? 'transform: matrix(-1, 0, 0, 1, 0, 0);' : ''}

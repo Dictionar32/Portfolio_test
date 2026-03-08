@@ -1,104 +1,273 @@
-"use client";
-import { FONT } from '@/fonts';
-import styled, { keyframes } from "styled-components";
+import styled from "styled-components"
 
-const fadeUp = keyframes` from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } `
+/* =========================================================
+   CONSTANTS
+========================================================= */
 
-export const YuroAIToolsWrapper = styled.div({
-  position: "relative", zIndex: 1, width: "100%", margin: "0 auto",
-  background: "#111111", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "6px",
-  padding: "clamp(12px, 2vw, 20px)", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "20px",
-  animation: `${fadeUp.getName()} 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both`,
+const SIZE = {
+  cardH: "231.07px",
+  innerH: "211.71px",
+  thumbH: "157.49px",
+  radius: "7.74541px",
+}
+
+const FONT = {
+  poppins: "'Poppins', sans-serif",
+  manrope: "'Manrope', sans-serif",
+}
+
+const COLOR = {
+  white: "#FFFFFF",
+  grayText: "#AAAAAA",
+  grayMuted: "#686868",
+  border: "#313131",
+}
+
+/* =========================================================
+   LAYOUT
+========================================================= */
+
+export const Wrapper = styled.div({
+  position: "relative",
+  width: "min(717.74px, 100%)",
+  minHeight: "527.71px",
+  marginRight: "auto",
+  display: "flex",
+  flexDirection: "column",
+  gap: "15.49px",
+
+  "@media (max-width: 1024px)": {
+    minHeight: "auto",
+  },
 })
-export const WireframeContainer = styled.div({
-  position: "relative", width: "100%", minHeight: "64px", background: "#0c0c0c",
-  border: "1px solid rgba(255,255,255,0.06)", borderRadius: "6px",
-  padding: "clamp(10px, 2vw, 20px)", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "20px", overflow: "hidden",
+
+export const Content = styled.div({
+  display: "flex",
+  flexDirection: "column",
+  gap: "12.91px",
+  width: "100%",
 })
-export const DashboardShell = styled.div({
-  display: "flex", alignItems: "stretch", gap: "0px", width: "100%", minWidth: 0,
-  "@media (max-width: 1024px)": { flexDirection: "column", gap: "12px" },
-})
-export const DashboardMain = styled.div({ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "20px" })
-export const BottomFrame = styled.div({
-  width: "100%", minHeight: "auto", background: "#111111", borderRadius: "6px",
-  padding: "clamp(12px, 2vw, 20px)", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "20px",
-})
-export const ShowcasePanel = styled.div<{ $height?: string; $position?: string; $src?: string }>(
-  ({ $height = "320px", $position = "center top", $src = "/images/dark mode.png" }) => ({
-    width: "100%", height: $height, borderRadius: "5px", border: "1px solid rgba(255,255,255,0.06)",
-    background: `url('${$src}') ${$position}/cover no-repeat, #0a0d12`, overflow: "hidden",
-  })
-)
-export const ShowcaseScroller = styled.div({
-  width: "100%", display: "flex", gap: "12px", overflowX: "auto", overflowY: "hidden",
-  paddingBottom: "6px", scrollSnapType: "x mandatory", scrollbarWidth: "thin",
-  "&::-webkit-scrollbar": { height: "4px" },
-  "&::-webkit-scrollbar-thumb": { background: "#222222", borderRadius: "999px" },
-})
-export const ShowcaseCard = styled.div<{ $src: string }>(({ $src }) => ({
-  flex: "0 0 auto", width: "min(320px, 85%)", minWidth: "260px", height: "188px",
-  borderRadius: "5px", border: "1px solid rgba(255,255,255,0.06)",
-  background: `url('${$src}') center/cover no-repeat, #0a0d12`, scrollSnapAlign: "start", overflow: "hidden",
-  transition: "border-color 0.2s ease", "&:hover": { borderColor: "rgba(255,255,255,0.12)" },
-}))
-export const WireframeVerticalScroller = styled.div({
-  width: "min(1040px, 100%)", marginTop: "20px", marginInline: "auto",
-  display: "flex", flexDirection: "column", alignItems: "flex-start", padding: 0, gap: "16px",
-})
-export const WireframeVerticalCard = styled.div<{ $height?: string }>(({ $height }) => ({
-  width: "100%", height: $height || "auto", borderRadius: "5px",
-  border: "1px solid rgba(255,255,255,0.06)", background: "#141414", overflow: "hidden",
-}))
-export const WireframeVerticalImage = styled.img<{ $fit?: "cover" | "contain" }>(({ $fit = "cover" }) => ({
-  width: "100%", height: "auto", display: "block", objectFit: $fit, background: "#0a0d12",
+
+export const CardRow = styled.div<{ $columns?: number }>(({ $columns = 3 }) => ({
+  display: "grid",
+  gap: "12.91px",
+  gridTemplateColumns: `repeat(${$columns}, minmax(0, 1fr))`,
+  alignItems: "stretch",
+  overflow: "visible",
+
+  "@media (max-width: 1024px)": {
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+  },
+  "@media (max-width: 640px)": {
+    gridTemplateColumns: "1fr",
+  },
 }))
 
-const CardBase = styled.div<{ $width?: string; $height?: string; $padding?: string }>(
-  ({ $padding }) => ({
-    display: "flex", flexDirection: "column", alignItems: "flex-start",
-    padding: $padding || "15px", gap: "6.45px", position: "relative",
-    width: "100%", height: "121.34px",
-    background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)",
-    borderRadius: "7.75px", overflow: "hidden", cursor: "pointer",
-    transition: "border-color 0.2s ease, transform 0.2s ease",
-    "&:hover": { borderColor: "rgba(255,255,255,0.1)", transform: "translateY(-1px)" },
-  })
-)
-export const ToolCardLarge = styled(CardBase)({ width: "100%", height: "121.34px", padding: "15.49px 12.91px" })
-export const ToolCardSmall = styled(CardBase)({ width: "100%", height: "121.34px", padding: "15.49px 14.2px" })
+/* =========================================================
+   HEADER
+========================================================= */
 
-export const CardContent = styled.div<{ width?: string; height?: string }>(({ width, height }) => ({
-  display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "6px",
-  width: width || "133px", height: height || "77px", zIndex: 0,
-}))
-export const CardTitle = styled.h3<{ width?: string }>(({ width }) => ({
-  width: width || "133px", fontFamily: FONT.poppins, fontWeight: 600,
-  fontSize: "11px", letterSpacing: "-0.005em", lineHeight: "15px", color: "#F0F0F0", margin: 0,
-}))
-export const CardDescription = styled.p<{ width?: string; height?: string }>(({ width, height }) => ({
-  width: width || "133px", height: height || "53px",
-  fontFamily: FONT.poppins, fontWeight: 400, fontSize: "8.5px", lineHeight: "150%", color: "#888888", margin: 0, flexGrow: 1,
-}))
-export const CardImage = styled.div<{ $src?: string; width: string; height: string; left?: string; top?: string }>(
-  ({ $src, width, height, left = "0px", top = "0px" }) => ({
-    position: "absolute", width, height, left, top,
-    background: `url(${$src || ""}) center/cover no-repeat`, borderRadius: "7.75px", zIndex: 1,
-  })
-)
-export const CardImageBg = styled.div<{ width?: string; height?: string; left?: string; top?: string }>(
-  ({ width = "100%", height = "100%", left = "0px", top = "0px" }) => ({
-    position: "absolute", width, height, left, top, background: "#1e1e1e", borderRadius: "7.75px",
-  })
-)
-export const ToolsSection = styled.section({
-  display: "flex", flexDirection: "column", gap: "15.49px", position: "relative", width: "100%", left: 0, minWidth: 0,
-  animation: `${fadeUp.getName()} 0.5s ease 0.25s both`,
+export const Header = styled.div({
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+  gap: "10px",
+  flexWrap: "wrap",
+  height: "37.16px",
+
+  "@media (max-width: 640px)": {
+    height: "auto",
+  },
 })
-export const ToolsHeader = styled.div({ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", height: "21.3px" })
-export const SectionTitle = styled.h2({ fontFamily: FONT.poppins, fontWeight: 700, fontSize: "15px", letterSpacing: "-0.01em", lineHeight: "15px", color: "#F0F0F0", margin: 0 })
-export const ToolsGrid = styled.div({ display: "flex", flexDirection: "column", gap: "12.91px" })
-export const ToolsRow = styled.div({
-  display: "grid", gridTemplateColumns: "minmax(0, 1.35fr) minmax(0, 1fr)", gap: "12.91px", overflow: "visible",
-  "@media (max-width: 1200px)": { gridTemplateColumns: "1fr" },
+
+export const PageTitle = styled.span({
+  fontFamily: FONT.poppins,
+  fontWeight: 700,
+  fontSize: "16.1363px",
+  color: COLOR.white,
 })
+
+export const HeaderActions = styled.div({
+  display: "flex",
+  alignItems: "center",
+  gap: "9.04px",
+  flexWrap: "wrap",
+
+  "@media (max-width: 640px)": {
+    width: "100%",
+    justifyContent: "flex-start",
+  },
+})
+
+export const UpgradeButton = styled.button({
+  padding: "5.16px 15.49px",
+  borderRadius: "40px",
+  border: "none",
+  cursor: "pointer",
+  fontFamily: FONT.manrope,
+  fontWeight: 600,
+  fontSize: "10.32px",
+  color: COLOR.white,
+  background:
+    "linear-gradient(180deg, #AE86F7 0%, #573C8A 100%), linear-gradient(93.32deg, #AE86F7 0.23%, #8F56F9 53.14%, #AE86F7 99.12%)",
+})
+
+export const UserPill = styled.div({
+  display: "flex",
+  alignItems: "center",
+  gap: "10.33px",
+  padding: "3.87px 15.49px",
+  border: `0.6px solid ${COLOR.border}`,
+  borderRadius: SIZE.radius,
+
+  "@media (max-width: 640px)": {
+    width: "100%",
+    justifyContent: "space-between",
+    padding: "3.87px 10px",
+  },
+})
+
+export const UserAvatar = styled.div<{ $src?: string }>(({ $src }) => ({
+  width: "21.95px",
+  height: "21.95px",
+  borderRadius: "50%",
+  background: `url(${$src ?? ""}) center/cover`,
+}))
+
+export const UserInfo = styled.div({
+  display: "flex",
+  flexDirection: "column",
+})
+
+export const UserName = styled.span({
+  fontFamily: FONT.poppins,
+  fontSize: "9px",
+  color: COLOR.white,
+})
+
+export const UserEmail = styled.span({
+  fontFamily: FONT.poppins,
+  fontSize: "7.7px",
+  color: COLOR.grayMuted,
+})
+
+/* =========================================================
+   CARD
+========================================================= */
+
+export const Card = styled.div<{
+  $border?: string
+}>(({ $border }) => ({
+  width: "100%",
+  maxWidth: "100%",
+  height: SIZE.cardH,
+  display: "flex",
+  flexDirection: "column",
+  gap: "6.45px",
+  position: "relative",
+  overflow: "hidden",
+  background: "rgba(217,217,217,0.2)",
+  borderRadius: SIZE.radius,
+  border: $border ?? "none",
+  cursor: "pointer",
+  transition: "0.2s ease",
+
+  "&:hover": {
+    transform: "translateY(-2px)",
+    boxShadow: "0 8px 28px rgba(0,0,0,0.5)",
+  },
+}))
+
+export const Glow = styled.div<{
+  $size: string
+  $left: string
+  $top: string
+}>(({ $size, $left, $top }) => ({
+  position: "absolute",
+  width: $size,
+  height: $size,
+  left: $left,
+  top: $top,
+  borderRadius: "50%",
+  pointerEvents: "none",
+  background:
+    "linear-gradient(93.32deg, rgba(174,134,247,0.3) 0.23%, rgba(143,86,249,0.3) 53.14%, rgba(174,134,247,0.3) 99.12%)",
+  filter: "blur(36.7907px)",
+}))
+
+export const CardInner = styled.div<{ $w: string }>(({ $w }) => ({
+  width: $w,
+  height: SIZE.innerH,
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  gap: "12.91px",
+  zIndex: 1,
+}))
+
+/* =========================================================
+   THUMBNAIL
+========================================================= */
+
+export const MaskGroup = styled.div<{ $w: string }>(({ $w }) => ({
+  width: $w,
+  height: SIZE.thumbH,
+  position: "relative",
+  overflow: "hidden",
+  borderRadius: SIZE.radius,
+}))
+
+
+export const ThumbBase = styled.div<{
+  $w?: string;
+  $h?: string;
+  $src?: string;
+  $absolute?: boolean;
+  $left?: string;
+  $top?: string;
+}>(({ $w, $h, $src, $absolute, $left, $top }) => ({
+  width: $w ?? "100%",
+  height: $h ?? SIZE.thumbH,
+  position: $absolute ? "absolute" : "relative",
+  left: $left ?? 0,
+  top: $top ?? 0,
+  borderRadius: SIZE.radius,
+  background: $src ? `url(${$src}) center/cover no-repeat` : "linear-gradient(0deg, #000000, #000000), #D9D9D9",
+}));
+
+export const ThumbImage = styled.div<{ $w?: string; $src?: string }>(({ $w, $src }) => ({
+  width: $w ?? "100%",
+  height: "100%",
+  position: "absolute",
+  inset: 0,
+  background: $src ? `url(${$src}) center/cover no-repeat` : "transparent",
+  borderRadius: SIZE.radius,
+}));
+
+/* =========================================================
+   TEXT
+========================================================= */
+
+export const CardText = styled.div<{ $w: string }>(({ $w }) => ({
+  width: $w,
+  padding: "0 10.32px",
+  display: "flex",
+  flexDirection: "column",
+  gap: "3.23px",
+}))
+
+export const CardTitle = styled.h3({
+  margin: 0,
+  fontFamily: FONT.poppins,
+  fontWeight: 700,
+  fontSize: "11.6px",
+  color: COLOR.white,
+})
+
+export const CardDesc = styled.p({
+  margin: 0,
+  fontFamily: FONT.poppins,
+  fontSize: "9px",
+  color: COLOR.grayText,
+})
+

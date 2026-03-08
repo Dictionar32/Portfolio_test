@@ -1,7 +1,7 @@
 "use client";
+import Image from "next/image";
 
 import {
-  PageWrapper,
   InnerContainer,
   Hero,
   HeroFade,
@@ -66,11 +66,11 @@ import {
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 const NAV_LINKS = [
-  { label: 'Home',           href: '#' },
-  { label: 'All Gift Cards', href: '#' },
-  { label: 'About Us',       href: '#' },
-  { label: 'Contact',        href: '#' },
-  { label: 'FAQ',            href: '#' },
+  { label: 'Home',           href: '/?view=Projects' },
+  { label: 'All Gift Cards', href: '/?view=Templates' },
+  { label: 'About Us',       href: '/?view=About' },
+  { label: 'Contact',        href: 'mailto:ininubiiiii@gmail.com' },
+  { label: 'FAQ',            href: '/?view=FAQ' },
 ];
 
 const FILTER_TAGS = [
@@ -175,7 +175,7 @@ export default function ACEBDesktop() {
 
             <NavLogo>
               <NavLogoMark>
-                <img src={ASSETS.iconLogo} alt="ACEB" />
+                <Image src={ASSETS.iconLogo} alt="ACEB" width={20} height={27} />
               </NavLogoMark>
               <NavLogoText>ACEB</NavLogoText>
             </NavLogo>
@@ -190,11 +190,11 @@ export default function ACEBDesktop() {
 
             <NavRight>
               <NavRegion>
-                <img src={ASSETS.iconFlagIndonesia} alt="ID" />
-                <img src={ASSETS.iconChevronDown} alt="" />
+                <Image src={ASSETS.iconFlagIndonesia} alt="ID" width={16} height={16} />
+                <Image src={ASSETS.iconChevronDown} alt="" width={16} height={16} />
               </NavRegion>
               <NavCartBtn>
-                <img src={ASSETS.iconShoppingCart} alt="cart" />
+                <Image src={ASSETS.iconShoppingCart} alt="cart" width={16} height={16} />
               </NavCartBtn>
             </NavRight>
 
@@ -205,9 +205,9 @@ export default function ACEBDesktop() {
 
             <SocialProof>
               <Avatars>
-                <Avatar><img src={ASSETS.avatar1} alt="user 1" /></Avatar>
-                <Avatar><img src={ASSETS.avatar2} alt="user 2" /></Avatar>
-                <Avatar><img src={ASSETS.avatar3} alt="user 3" /></Avatar>
+                <Avatar><Image src={ASSETS.avatar1} alt="user 1" width={22} height={22} /></Avatar>
+                <Avatar><Image src={ASSETS.avatar2} alt="user 2" width={22} height={22} /></Avatar>
+                <Avatar><Image src={ASSETS.avatar3} alt="user 3" width={22} height={22} /></Avatar>
               </Avatars>
               <SocialProofText>Join 2,000+ happy users</SocialProofText>
             </SocialProof>
@@ -230,7 +230,7 @@ export default function ACEBDesktop() {
               <SearchBar>
                 <SearchInput placeholder="Search Gift Cards" />
                 <SearchBtn>
-                  <img src={ASSETS.iconSearch} alt="search" />
+                  <Image src={ASSETS.iconSearch} alt="search" width={16} height={16} />
                 </SearchBtn>
               </SearchBar>
               <FilterTags>
@@ -248,7 +248,7 @@ export default function ACEBDesktop() {
               <Component key={id}>
                 <CardHeader>
                   <CardIcon $bg={bg}>
-                    <img src={icon} alt={title} />
+                    <Image src={icon} alt={title} width={14} height={14} />
                   </CardIcon>
                   <CardTitle>{title}</CardTitle>
                 </CardHeader>

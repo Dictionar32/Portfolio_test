@@ -1,8 +1,9 @@
 "use client";
+import Image from "next/image";
 import {
   HeroSection,
   Nav, Logo, LogoIcon, LogoWordmark,
-  NavLinks, NavLink, NavCTA, FlagIcon, ChevronIcon,
+  NavLinks, NavLink, NavCTA,
   DiagonalLines,
   FanGroup,
   FanCardCenter, FanCardL1, FanCardL2, FanCardL3, FanCardL4,
@@ -15,15 +16,15 @@ import {
 } from "./styled-kartu";
 
 const CHARS = {
-  center: "/mobile/char-jacket-yellow-black.png",
-  l1:     "/mobile/char-suit-yellow-tie.png",
-  l2:     "/mobile/char-hoodie-orange.png",
-  l3:     "/mobile/char-engineer-yellow.png",
-  l4:     "/mobile/char-bag-orange.png",
-  r1:     "/mobile/char-suit-orange-tie.png",
-  r2:     "/mobile/char-hoodie-blue.png",
-  r3:     "/mobile/char-tactical-orange.png",
-  r4:     "/mobile/char-jacket-yellow-black-alt.png",
+  center: "/mobile-v2/char-jacket-yellow-black.png",
+  l1:     "/mobile-v2/char-suit-yellow-tie.png",
+  l2:     "/mobile-v2/char-hoodie-orange.png",
+  l3:     "/mobile-v2/char-engineer-yellow.png",
+  l4:     "/mobile-v2/char-bag-orange.png",
+  r1:     "/mobile-v2/char-suit-orange-tie.png",
+  r2:     "/mobile-v2/char-hoodie-blue.png",
+  r3:     "/mobile-v2/char-tactical-orange.png",
+  r4:     "/mobile-v2/char-jacket-yellow-black-alt.png",
 };
 
 /* Inline SVG icons */
@@ -58,10 +59,10 @@ export default function HeroPage() {
         </Logo>
 
         <NavLinks>
-          <NavLink href="/about">About</NavLink>
-          <NavLink href="/intelligence" variant="bold">Atmo Intelligence</NavLink>
-          <NavLink href="/blog">Blog</NavLink>
-          <NavLink href="/learning">Learn</NavLink>
+          <NavLink href="/?view=About">About</NavLink>
+          <NavLink href="/?view=Projects" variant="bold">Atmo Intelligence</NavLink>
+          <NavLink href="/?view=Projects">Blog</NavLink>
+          <NavLink href="/?view=Templates">Learn</NavLink>
         </NavLinks>
 
         <NavCTA>
@@ -78,15 +79,15 @@ export default function HeroPage() {
         <DiagonalLines />
 
         <FanGroup>
-          <FanCardL4><img src={CHARS.l4} alt="" /></FanCardL4>
-          <FanCardL3><img src={CHARS.l3} alt="" /></FanCardL3>
-          <FanCardL2><img src={CHARS.l2} alt="" /></FanCardL2>
-          <FanCardL1><img src={CHARS.l1} alt="" /></FanCardL1>
-          <FanCardCenter><img src={CHARS.center} alt="" /></FanCardCenter>
-          <FanCardR1><img src={CHARS.r1} alt="" /></FanCardR1>
-          <FanCardR2><img src={CHARS.r2} alt="" /></FanCardR2>
-          <FanCardR3><img src={CHARS.r3} alt="" /></FanCardR3>
-          <FanCardR4><img src={CHARS.r4} alt="" /></FanCardR4>
+          <FanCardL4><Image src={CHARS.l4} alt="" fill sizes="120px" /></FanCardL4>
+          <FanCardL3><Image src={CHARS.l3} alt="" fill sizes="120px" /></FanCardL3>
+          <FanCardL2><Image src={CHARS.l2} alt="" fill sizes="120px" /></FanCardL2>
+          <FanCardL1><Image src={CHARS.l1} alt="" fill sizes="120px" /></FanCardL1>
+          <FanCardCenter><Image src={CHARS.center} alt="" fill sizes="120px" /></FanCardCenter>
+          <FanCardR1><Image src={CHARS.r1} alt="" fill sizes="120px" /></FanCardR1>
+          <FanCardR2><Image src={CHARS.r2} alt="" fill sizes="120px" /></FanCardR2>
+          <FanCardR3><Image src={CHARS.r3} alt="" fill sizes="120px" /></FanCardR3>
+          <FanCardR4><Image src={CHARS.r4} alt="" fill sizes="120px" /></FanCardR4>
         </FanGroup>
 
         <HeroContent>
